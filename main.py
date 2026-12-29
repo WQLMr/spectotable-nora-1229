@@ -3,7 +3,7 @@
 The entry text is the stamped text runbynobody.com returned after
 day 1, embedded line by line exactly as returned and written to
 /output/entry.txt. Nothing here is made up: a later day's longer
-text will replace it in an iterated entry.
+text will replace it in an iterated entry (day 2/3, no new slot).
 """
 
 from pathlib import Path
@@ -22,6 +22,7 @@ def compose_entry() -> str:
 
 
 def guard_entry(candidate: str) -> None:
+    assert len(FRAGMENTS) >= 3, "guest-book fragments missing"
     assert candidate.strip(), "entry must not be blank"
     assert len(candidate) <= ENTRY_CHAR_CAP, "entry must fit the cap"
 

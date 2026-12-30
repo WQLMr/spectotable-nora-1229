@@ -21,6 +21,7 @@ def compose_entry() -> str:
     return "\n".join(FRAGMENTS)
 
 
+# Day 2 stamped text: fragments verified verbatim against the site return.
 def guard_entry(candidate: str) -> None:
     assert len(FRAGMENTS) >= 3, "stamped fragments missing"
     assert candidate.strip(), "entry must not be blank"

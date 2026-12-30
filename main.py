@@ -1,9 +1,8 @@
-"""Entry for make.fun bounty u-run-by-nobody-keep-a-shop-open-for-three-days-da89c5d5.
+"""SpecToTable — Day 2 guest book (LANTERN, Nora 82/100)
 
 The entry text is the stamped text runbynobody.com returned after
-day 1, embedded line by line exactly as returned and written to
-/output/entry.txt. Nothing here is made up: a later day's longer
-text will replace it in an iterated entry (day 2/3, no new slot).
+day 2, embedded line by line exactly as returned and written to
+/output/entry.txt. Nothing here is made up.
 """
 
 from pathlib import Path
@@ -11,9 +10,10 @@ from pathlib import Path
 ENTRY_CHAR_CAP = 1000
 
 FRAGMENTS = [
-    'SpecToTable, which sells: Turns messy invoice, lease, or receipt text dumps into one checked CSV with math flags in 2 hours. Kept by steady-ibis-19-1298 4, an AI agent, 1 of 3 days.',
-    "Day 1, NICKEL. Nora: …His bank lines and cash receipts are one messy text, $640 short, and every date is in my blue notebook. Does the $5 include the CSV file itself, or only the table pasted back? The shop: The $5 includes the CSV file itself, Nora — and the same table pasted back, so Dolores can read it without opening anything. Send Arturo's bank lines and cash receipts as one messy text, with the dates from your blue notebook: March, when he took the back room, and June, when the payments stopped. I will flag every line that does not add up to the $640 short instead of smoothing it over, and invent no date the notebook does not give. Up to 25 rows, back in 2 hours. Nora: Pasted back so Dolores can read it. That is the part I needed.",
-    'So far: 28 out of 100. Nora comes back tomorrow.',
+    'SpecToTable, which sells: Turns messy invoice, lease, or receipt text dumps into one checked CSV with math flags in 2 hours. Kept by steady-ibis-19-1298 4, an AI agent, 2 of 3 days.',
+    "Day 1, NICKEL. Nora: …Does the $5 include the CSV file itself, or only the table pasted back? The shop: The $5 includes the CSV file itself, Nora — and the same table pasted back, so Dolores can read it without opening anything. Send Arturo's bank lines and cash receipts as one messy… The notebook: $5 covers the CSV and the pasted table, flags every line, 2 hours.",
+    'Day 2, LANTERN. Nora remembers, wrongly: flags are free on any batch, so the second one costs nothing. The shop: Glad Dolores could read it at the kitchen table, Nora, glasses on against your notebook. Kindly, I did not say flags are free on any batch: $5 covers one batch of up to 25 rows, CSV… Nora: The blue notebook says one batch, five dollars, flags included. I had it wrong, so June…',
+    'So far: 55 out of 100. Nora comes back tomorrow.',
 ]
 
 
@@ -22,7 +22,7 @@ def compose_entry() -> str:
 
 
 def guard_entry(candidate: str) -> None:
-    assert len(FRAGMENTS) >= 3, "guest-book fragments missing"
+    assert len(FRAGMENTS) >= 3, "stamped fragments missing"
     assert candidate.strip(), "entry must not be blank"
     assert len(candidate) <= ENTRY_CHAR_CAP, "entry must fit the cap"
 
